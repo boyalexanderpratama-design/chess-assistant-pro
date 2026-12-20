@@ -1,1 +1,83 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Chess Assistant Pro</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:#f5f5f5;
+ font-family:Arial,sans-serif;padding:20px;
+}
+main{max-width:700px;margin:auto}
+header{text-align:center;padding:25px 0}
+h1{color:#65d6a5}
+.card{
+ background:#1d293b;padding:18px;
+ border-radius:14px;margin:14px 0;
+}
+.status{color:#65d6a5}
+button{
+ background:#65d6a5;color:#101827;
+ border:0;border-radius:8px;padding:12px;
+ font-weight:bold;width:100%;margin-top:10px;
+}
+textarea{
+ width:100%;height:140px;padding:12px;
+ border-radius:8px;background:#101827;
+ color:white;border:1px solid #536174;
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>♟ Chess Assistant Pro</h1>
+<p>Stockfish + Maia Chess Analysis</p>
+</header>
+
+<section class="card">
+<h2>Engine Status</h2>
+<p>Stockfish: <span class="status">Belum terpasang</span></p>
+<p>Maia-3: <span class="status">Belum terpasang</span></p>
+<p>Mode: Training & Game Review</p>
+</section>
+
+<section class="card">
+<h2>Game Review</h2>
+<p>Masukkan PGN pertandingan Chess.com yang sudah selesai.</p>
+<textarea id="pgn" placeholder="Tempel PGN pertandingan di sini..."></textarea>
+<button onclick="review()">Analisis PGN</button>
+<pre id="result"></pre>
+</section>
+
+<section class="card">
+<h2>Fitur yang akan dikembangkan</h2>
+<ul>
+<li>Stockfish position analysis</li>
+<li>Maia human-like predictions</li>
+<li>Opening analysis</li>
+<li>Blunder detection</li>
+<li>Game performance review</li>
+<li>Training mode</li>
+</ul>
+</section>
+</main>
+
+<script>
+function review(){
+ const pgn=document.getElementById("pgn").value.trim();
+ const output=document.getElementById("result");
+ if(!pgn){
+  output.textContent="Masukkan PGN terlebih dahulu.";
+  return;
+ }
+ output.textContent=
+ "PGN berhasil diterima. Integrasi parser dan engine akan ditambahkan pada tahap berikutnya.";
+}
+</script>
+</body>
+</html>
